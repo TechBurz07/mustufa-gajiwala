@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mustufa Gajiwala — Digital Creator</title>
+  <meta name="description" content="Lifestyle, photography, travel and nature creator based in Palanpur, Gujarat. View rates and collaborate with Mustufa Gajiwala.">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta property="og:title" content="Mustufa Gajiwala — Digital Creator">
+  <meta property="og:description" content="Lifestyle, photography, travel and nature creator in Palanpur, Gujarat.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og-placeholder.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0f'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ffb347' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #131319;
+      --surface-2: #19191f;
+      --text: #f7f4ed;
+      --muted: #aaa8b1;
+      --accent: #ffb347;
+      --border: rgba(255,255,255,.09);
+      --radius: 18px;
+      --shadow: 0 16px 50px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.locked { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    section { scroll-margin-top: 84px; padding: 76px 0; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: "Fraunces", Georgia, serif; line-height: 1.05; }
+    h2 { font-size: clamp(2rem, 7vw, 3.5rem); margin-bottom: 30px; letter-spacing: -.03em; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .muted { color: var(--muted); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;
+      background: rgba(11,11,15,.86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-family: "Fraunces", Georgia, serif; font-weight: 700; }
+    .top-contact {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #171008;
+      padding: 0 18px;
+      font-weight: 700;
+    }
+    .sample-ribbon {
+      position: fixed;
+      z-index: 60;
+      top: 82px;
+      right: -46px;
+      transform: rotate(45deg);
+      width: 160px;
+      text-align: center;
+      padding: 5px 0;
+      background: var(--accent);
+      color: #171008;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .hero { min-height: calc(100svh - 68px); display: grid; align-items: center; padding: 48px 0 72px; }
+    .hero-grid { display: grid; gap: 34px; }
+    .avatar-wrap { width: 168px; height: 168px; margin: 0 auto 18px; padding: 5px; border-radius: 50%; background: linear-gradient(135deg, #ffb347 10%, #ff6b81 55%, #8a5cff 100%); box-shadow: var(--shadow); }
+    .avatar {
+      width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--bg);
+      background: linear-gradient(145deg, #252530, #111116);
+      display: grid; place-items: center; color: var(--muted);
+    }
+    .avatar svg { width: 54px; opacity: .75; }
+    .hero-copy { text-align: center; }
+    .hero h1 { font-size: clamp(3.2rem, 13vw, 6.8rem); margin: 0 0 12px; letter-spacing: -.055em; }
+    .location { color: var(--accent); font-weight: 700; }
+    .tagline { font-size: clamp(1rem, 4vw, 1.2rem); color: var(--muted); margin: 16px 0 24px; }
+    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button.primary { background: var(--accent); color: #171008; border-color: var(--accent); }
+    .button:hover { transform: translateY(-3px); border-color: rgba(255,179,71,.55); }
+    .button.primary:hover { background: #ffc56f; }
+    .chips { display: flex; justify-content: center; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--border); background: rgba(255,255,255,.025); border-radius: 999px; padding: 8px 12px; color: var(--muted); font-size: .82rem; }
+    .chip strong { color: var(--text); }
+    .about-grid { display: grid; gap: 24px; }
+    .about-card { border-left: 1px solid var(--accent); padding: 4px 0 4px 22px; }
+    .about-card p { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 3.5vw, 1.25rem); }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.12); transition: transform .25s ease, border-color .25s ease; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255,179,71,.32); }
+    .package { position: relative; display: flex; flex-direction: column; min-height: 290px; }
+    .popular { border-color: rgba(255,179,71,.5); }
+    .popular-badge { position: absolute; top: 16px; right: 16px; background: var(--accent); color: #171008; border-radius: 999px; padding: 5px 9px; font-size: .68rem; font-weight: 800; }
+    .package h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.55rem; margin-bottom: 8px; }
+    .price { color: var(--accent); font-size: 1.7rem; font-weight: 800; margin-bottom: 12px; }
+    .package ul { color: var(--muted); margin: 0 0 20px; padding-left: 18px; flex: 1; }
+    .package .button { width: 100%; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-item { border: 0; padding: 0; position: relative; aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: linear-gradient(145deg, #24242d, #111116); cursor: zoom-in; color: var(--muted); }
+    .gallery-item:nth-child(3n+2) { background: linear-gradient(145deg, #3a3021, #17151a); }
+    .gallery-item:nth-child(3n) { background: linear-gradient(145deg, #1d2a28, #111116); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-placeholder { position: absolute; inset: 0; display: grid; place-items: center; }
+    .gallery-placeholder svg { width: 34px; opacity: .55; }
+    .gallery-item:hover { border: 1px solid rgba(255,179,71,.45); }
+    .brand-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .brand-slot { min-height: 110px; display: grid; place-items: center; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; color: var(--muted); }
+    .brand-slot span { border-bottom: 1px dashed var(--muted); }
+    .testimonial { margin-top: 14px; min-height: 150px; display: grid; align-content: center; }
+    .testimonial blockquote { margin: 0 0 12px; color: var(--muted); font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; }
+    .insights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .insight { min-height: 128px; }
+    .insight:last-child { grid-column: 1/-1; }
+    .insight h3 { color: var(--muted); font-size: .82rem; font-weight: 600; margin-bottom: 16px; }
+    .insight strong { font-family: "Fraunces", Georgia, serif; font-size: 2rem; }
+    .steps { display: grid; gap: 12px; counter-reset: steps; }
+    .step { counter-increment: steps; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+    .step::before { content: "0" counter(steps); width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,179,71,.45); border-radius: 50%; color: var(--accent); font-weight: 800; }
+    .step h3 { margin: 1px 0 4px; }
+    .step p { color: var(--muted); margin: 0; }
+    .contact-panel { background: linear-gradient(145deg, #17171d, #101014); border: 1px solid var(--border); border-radius: 24px; padding: 22px; }
+    .whatsapp-main { width: 100%; background: var(--accent); color: #171008; margin-bottom: 22px; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 7px; color: var(--muted); font-size: .86rem; font-weight: 600; }
+    input, textarea { width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #0e0e13; color: var(--text); padding: 13px 14px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--accent); outline: 2px solid rgba(255,179,71,.15); }
+    form .button { margin-top: 4px; }
+    .instagram-link { display: inline-block; margin-top: 20px; color: var(--accent); font-weight: 700; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 96px; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-name { color: var(--text); font-family: "Fraunces", Georgia, serif; }
+    .mobile-whatsapp { display: flex; position: fixed; z-index: 45; left: 12px; right: 12px; bottom: 12px; min-height: 54px; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent); color: #171008; font-weight: 800; box-shadow: 0 12px 38px rgba(0,0,0,.48); }
+    .lightbox { position: fixed; z-index: 100; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(4,4,7,.94); padding: 62px 16px 16px; }
+    .lightbox.open { display: flex; }
+    .lightbox-content { position: relative; width: min(720px, 100%); max-height: calc(100vh - 110px); }
+    .lightbox-media { max-height: calc(100vh - 110px); width: 100%; object-fit: contain; border-radius: 14px; }
+    .lightbox-placeholder { height: min(70vh, 620px); display: grid; place-items: center; border-radius: 14px; background: linear-gradient(145deg, #24242d, #111116); color: var(--muted); }
+    .lightbox-placeholder svg { width: 70px; opacity: .5; }
+    .lightbox-close, .lightbox-nav { position: absolute; z-index: 2; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: rgba(11,11,15,.85); color: var(--text); cursor: pointer; font-size: 1.2rem; }
+    .lightbox-close { right: 0; top: -52px; }
+    .lightbox-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 8px; top: 50%; transform: translateY(-50%); }
+    .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media (min-width: 700px) {
+      .container { width: min(1120px, calc(100% - 64px)); }
+      section { padding: 96px 0; }
+      .hero-grid { grid-template-columns: 260px 1fr; align-items: center; text-align: left; }
+      .avatar-wrap { width: 230px; height: 230px; margin: 0; }
+      .hero-copy { text-align: left; }
+      .hero-actions, .chips { justify-content: flex-start; }
+      .about-grid { grid-template-columns: 1fr 2fr; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .brand-grid { grid-template-columns: repeat(3, 1fr); }
+      .testimonial { margin-top: 14px; }
+      .insights-grid { grid-template-columns: repeat(3, 1fr); }
+      .insight:last-child { grid-column: auto; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .contact-panel { display: grid; grid-template-columns: .75fr 1.25fr; gap: 28px; align-items: start; }
+      .contact-copy { padding: 16px 8px; }
+      .mobile-whatsapp { display: none; }
+      footer { padding-bottom: 28px; }
+    }
+    @media (min-width: 980px) {
+      .hero-grid { grid-template-columns: 300px 1fr; }
+      .avatar-wrap { width: 270px; height: 270px; }
+      .card-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .fade-up { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SAMPLE BADGE: delete this one line to remove it -->
+  <div class="sample-ribbon" aria-hidden="true">SAMPLE DESIGN</div>
+
+  <header class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" data-name>Mustufa Gajiwala</a>
+      <a class="top-contact" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="avatar-wrap" aria-label="Profile photo placeholder">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 7.5h3l1.2-2h7.6l1.2 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/>
+              <circle cx="12" cy="13" r="3.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Creator media kit</p>
+          <h1 id="hero-title" data-name>Mustufa Gajiwala</h1>
+          <p class="location" data-location>Digital Creator · Palanpur</p>
+          <p class="tagline">lifestyle <span aria-hidden="true">•</span> photography <span aria-hidden="true">•</span> travel <span aria-hidden="true">•</span> nature</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Work with me</a>
+            <a class="button" data-instagram-link href="https://instagram.com/mustufa_gajiwala" target="_blank" rel="noopener noreferrer">View on Instagram</a>
+          </div>
+          <div class="chips" aria-label="Creator statistics">
+            <span class="chip"><strong data-followers>12.5K</strong> followers</span>
+            <span class="chip"><strong>1,000+</strong> posts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="container about-grid fade-up">
+        <div><p class="eyebrow">About</p><h2 id="about-title">Stories from everyday Gujarat.</h2></div>
+        <div class="about-card">
+          <p>Mustufa creates visual stories around lifestyle, local places and the outdoors, with a natural, real-world feel.</p>
+          <p>He works with local shops, cafes, travel brands and lifestyle businesses looking for useful, engaging social content.</p>
+          <p>Every collaboration is shaped around the brand, its audience and the platform format that fits best.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT PRICES: replace only the ₹ ____ text -->
+    <section id="packages" aria-labelledby="packages-title">
+      <div class="container">
+        <p class="eyebrow">Promotion packages</p>
+        <h2 id="packages-title" class="fade-up">Choose a format.</h2>
+        <div class="card-grid">
+          <article class="card package fade-up">
+            <h3>Story</h3><div class="price">₹ ____</div>
+            <ul><li>Instagram story coverage</li><li>Brand mention</li><li>One-story link slot</li></ul>
+            <button class="button package-enquire" data-package="Story" type="button">Enquire</button>
+          </article>
+          <article class="card package fade-up">
+            <h3>Reel</h3><div class="price">₹ ____</div>
+            <ul><li>Short-form reel concept</li><li>Creation and editing</li><li>Instagram caption</li></ul>
+            <button class="button package-enquire" data-package="Reel" type="button">Enquire</button>
+          </article>
+          <article class="card package fade-up">
+            <h3>Post</h3><div class="price">₹ ____</div>
+            <ul><li>Feed post creation</li><li>Brand-oriented caption</li><li>Instagram publishing</li></ul>
+            <button class="button package-enquire" data-package="Post" type="button">Enquire</button>
+          </article>
+          <article class="card package popular fade-up">
+            <span class="popular-badge">Most popular</span>
+            <h3>Combo Pack</h3><div class="price">₹ ____</div>
+            <ul><li>Combined reel and story</li><li>Feed post option</li><li>Simple performance recap</li></ul>
+            <button class="button package-enquire" data-package="Combo Pack" type="button">Enquire</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT GALLERY: update GALLERY items in the script at the top of the script section -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <p class="eyebrow">Selected work</p><h2 id="gallery-title" class="fade-up">Through the lens.</h2>
+        <div class="gallery-grid fade-up" id="galleryGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- EDIT BRANDS: replace placeholder text and add real names or logos -->
+    <section id="collaborations" aria-labelledby="collaborations-title">
+      <div class="container">
+        <p class="eyebrow">Past collaborations</p><h2 id="collaborations-title" class="fade-up">Brands &amp; partners.</h2>
+        <div class="brand-grid fade-up">
+          <div class="brand-slot"><span>Brand name</span></div>
+          <div class="brand-slot"><span>Brand name</span></div>
+          <div class="brand-slot"><span>Brand name</span></div>
+          <div class="brand-slot"><span>Brand name</span></div>
+          <div class="brand-slot"><span>Brand name</span></div>
+          <div class="brand-slot"><span>Brand name</span></div>
+        </div>
+        <div class="card testimonial fade-up">
+          <blockquote>“[Brand testimonial goes here.]”</blockquote>
+          <p class="muted">— [Brand name], [Place or role]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT STATS: replace — only with confirmed values -->
+    <section id="audience" aria-labelledby="audience-title">
+      <div class="container">
+        <p class="eyebrow">Audience insights</p><h2 id="audience-title" class="fade-up">Community snapshot.</h2>
+        <div class="insights-grid fade-up">
+          <article class="card insight"><h3>Average reach</h3><strong>—</strong></article>
+          <article class="card insight"><h3>Top city</h3><strong>—</strong></article>
+          <article class="card insight"><h3>Age group</h3><strong>—</strong></article>
+          <article class="card insight"><h3>Male / Female</h3><strong>—</strong></article>
+          <article class="card insight"><h3>Engagement rate</h3><strong>—</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <div class="container">
+        <p class="eyebrow">How it works</p><h2 id="process-title" class="fade-up">From message to content.</h2>
+        <div class="steps fade-up">
+          <article class="card step"><div><h3>Message</h3><p>Share your brand, goal and preferred format.</p></div></article>
+          <article class="card step"><div><h3>Plan the content</h3><p>Align on the idea, details and deliverables.</p></div></article>
+          <article class="card step"><div><h3>Post &amp; report</h3><p>Publish the agreed content and share a recap.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="eyebrow">Contact</p><h2 id="contact-title" class="fade-up">Let’s create together.</h2>
+        <div class="contact-panel fade-up">
+          <div class="contact-copy">
+            <p class="muted">For promotions and collaborations, send the details below or start a direct WhatsApp conversation.</p>
+            <a class="button whatsapp-main" data-whatsapp href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+              Chat on WhatsApp
+            </a>
+            <a class="instagram-link" data-instagram-link href="https://instagram.com/mustufa_gajiwala" target="_blank" rel="noopener noreferrer">@mustufa_gajiwala</a>
+          </div>
+          <form id="enquiryForm">
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Business name<input name="business" autocomplete="organization" required></label>
+            <label>What do you want to promote?<textarea name="promotion" rows="3" required></textarea></label>
+            <label>Budget<input name="budget" inputmode="text" placeholder="₹ ____" required></label>
+            <button class="button primary" type="submit">Send enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-name" data-name>Mustufa Gajiwala</span>
+      <a data-instagram-link href="https://instagram.com/mustufa_gajiwala" target="_blank" rel="noopener noreferrer">@mustufa_gajiwala</a>
+    </div>
+  </footer>
+
+  <a class="mobile-whatsapp" data-whatsapp href="#" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp">WhatsApp</a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery preview" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <script>
+    /* ===========================
+       EASY EDIT CONFIG
+       =========================== */
+    const CONFIG = {
+      name: "Mustufa Gajiwala",
+      instagram: "mustufa_gajiwala",
+      whatsapp: "919327756305",
+      location: "Palanpur, Gujarat",
+      followers: "12.5K"
+    };
+
+    /* ===========================
+       EDIT GALLERY IMAGES HERE
+       Use: { src: "images/photo.jpg", alt: "Description" }
+       Leave src empty to keep a placeholder.
+       =========================== */
+    const GALLERY = [
+      { src: "", alt: "Lifestyle photography placeholder" },
+      { src: "", alt: "Travel photography placeholder" },
+      { src: "", alt: "Nature photography placeholder" },
+      { src: "", alt: "Local brand photography placeholder" },
+      { src: "", alt: "Cafe photography placeholder" },
+      { src: "", alt: "Street photography placeholder" },
+      { src: "", alt: "Portrait photography placeholder" },
+      { src: "", alt: "Outdoor photography placeholder" },
+      { src: "", alt: "Lifestyle reel frame placeholder" }
+    ];
+
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+    const instagramUrl = `https://instagram.com/${CONFIG.instagram}`;
+    const whatsappUrl = (message = "") => {
+      const base = `https://wa.me/${CONFIG.whatsapp}`;
+      return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+    };
+
+    $$("[data-name]").forEach(el => el.textContent = CONFIG.name);
+    $$("[data-instagram-link]").forEach(el => el.href = instagramUrl);
+    $$("[data-location]").forEach(el => el.textContent = `Digital Creator · ${CONFIG.location}`);
+    $$("[data-followers]").forEach(el => el.textContent = CONFIG.followers);
+    $$("[data-whatsapp]").forEach(el => el.href = whatsappUrl());
+
+    const cameraIcon = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 7.5h3l1.2-2h7.6l1.2 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/>
+        <circle cx="12" cy="13" r="3.5"/>
+      </svg>`;
+
+    const galleryGrid = $("#galleryGrid");
+    GALLERY.forEach((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-item";
+      button.dataset.index = index;
+      button.setAttribute("aria-label", `Open image ${index + 1}: ${item.alt}`);
+      if (item.src) {
+        const image = document.createElement("img");
+        image.src = item.src;
+        image.alt = item.alt;
+        image.loading = "lazy";
+        button.appendChild(image);
+      } else {
+        button.innerHTML = `<span class="gallery-placeholder">${cameraIcon}</span>`;
+      }
+      galleryGrid.appendChild(button);
+    });
+
+    const lightbox = $("#lightbox");
+    const lightboxContent = $("#lightboxContent");
+    let currentIndex = 0;
+    let lastFocused = null;
+
+    function renderLightbox(index) {
+      currentIndex = (index + GALLERY.length) % GALLERY.length;
+      const item = GALLERY[currentIndex];
+      if (item.src) {
+        lightboxContent.innerHTML = `<img class="lightbox-media" src="${item.src}" alt="${item.alt}">`;
+      } else {
+        lightboxContent.innerHTML = `<div class="lightbox-placeholder">${cameraIcon}</div>`;
+      }
+    }
+    function openLightbox(index, trigger) {
+      lastFocused = trigger;
+      renderLightbox(index);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+      $(".lightbox-close").focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+      if (lastFocused) lastFocused.focus();
+    }
+    galleryGrid.addEventListener("click", event => {
+      const item = event.target.closest(".gallery-item");
+      if (item) openLightbox(Number(item.dataset.index), item);
+    });
+    $(".lightbox-close").addEventListener("click", closeLightbox);
+    $(".lightbox-prev").addEventListener("click", () => renderLightbox(currentIndex - 1));
+    $(".lightbox-next").addEventListener("click", () => renderLightbox(currentIndex + 1));
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") renderLightbox(currentIndex - 1);
+      if (event.key === "ArrowRight") renderLightbox(currentIndex + 1);
+    });
+
+    $$(".package-enquire").forEach(button => {
+      button.addEventListener("click", () => {
+        const packageName = button.dataset.package;
+        const message = `Hi ${CONFIG.name}, I'm interested in the ${packageName} promotion package. Please share the details.`;
+        window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+      });
+    });
+
+    $("#enquiryForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const message =
+        `Hi ${CONFIG.name}, I'd like to make an enquiry.\n\n` +
+        `Name: ${data.get("name")}\n` +
+        `Business name: ${data.get("business")}\n` +
+        `To promote: ${data.get("promotion")}\n` +
+        `Budget: ${data.get("budget")}`;
+      window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    $$(".fade-up").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
